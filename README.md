@@ -38,8 +38,16 @@
 python3 10_检索工具/predict_route.py example.json
 ```
 
+## 本次修复
+
+字幕工具现在能区分 `3.5%` 和 `35%`。只想听人声混音时，排除音乐仍会保留混音检查卡。日报栏目匹配、回执统计、导出与发布准备、技术总评、分镜事件和标题排版检索也已修复。
+
+[查看逐项核验结果](AUDIT.md) · [下载核验脚本](https://github.com/kelen1421/kelen-video-handbook/raw/refs/heads/main/verify_public.py)
+
+把脚本和公开 ZIP 放在同一目录，执行 `python3 verify_public.py`，可离线复核 15 项专项测试和 50 条示范检索。
+
 ## 版本与来源
 
-本次发布以 V0.8.12-RC1 为基础。项目专用工程、内部工作文件、声音样本与历史试产证据留在本地，公开包保留通用方法和示例。表格数字、物理过程和交互反馈均为示意。字幕数字、混音审查和栏目匹配仍需人工复核。
+当前公开版为 **V0.8.12**。项目专用工程、内部工作文件、声音样本与历史试产证据留在本地，公开包保留通用方法和示例。表格数字、物理过程和交互反馈均为示意。
 
 参考资料可从 [结构收藏](https://kelen1421.github.io/dongxiao/template-library/)、[交互图鉴](https://kelen1421.github.io/dongxiao/motion-atlas/) 和 [镜刻](https://github.com/Vincentwei1021/video-shotcraft) 回查。外部作品、示例代码和资产沿用原有许可与来源标注。压缩包内保留镜刻的 Apache 2.0 许可。

@@ -5,11 +5,12 @@ import json
 import sys
 import tempfile
 import zipfile
+import unittest
 
 sys.dont_write_bytecode = True
 HOME = Path(__file__).resolve().parent
 PACKAGE = HOME / "Kelen-Video-Handbook.zip"
-DIGEST = "e1945c18f39f4e54a247fb902cf411358310a8de6a5ddee32068b69bcbb67441"
+DIGEST = "9edaac8e55110d252bc140c5fd1299ce2eadfbb64120e736af026932dc7e0dc0"
 
 
 def check(ok, message):
@@ -31,6 +32,15 @@ def main():
         import session_route as sessions
         import semantic_route as semantics
         import visual_route as visuals
+        import sop_route as columns
+        import test_audit_fixes as regressions
+        registry = columns._load()
+        check(not registry["sections"] and "linxi_docx" not in registry and registry.get("notice"),
+              "Unexpected public source registry")
+        suite = unittest.defaultTestLoader.loadTestsFromModule(regressions)
+        check(suite.countTestCases() == 15, "Incomplete audit regression suite")
+        result = unittest.TextTestRunner(verbosity=2).run(suite)
+        check(result.wasSuccessful(), "Audit regression failure")
         visuals.validate_registry()
         semantics.registry()
         player = (root / "参考放映室.html").read_bytes()
@@ -53,6 +63,7 @@ def main():
             result, state = sessions.make_plan(ctx, "public-check")
             packet, _ = sessions.read_layers(ctx, "public-check", state,
                                               result["snapshot_digest"], sessions.LAYER_KEYS)
+            check(state["plan"]["version"] == "V0.8.12", "Stale plan version")
             check(packet["pending_count"] == 0, "Unread content for " + key)
             rows = state["plan"]["asset_manifest"]
             row = next(x for x in rows if x.get("study_target") == "参考放映室.html#" + key)
@@ -65,4 +76,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
